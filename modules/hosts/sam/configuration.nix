@@ -19,6 +19,7 @@
         plymouth
         podman
         wacom
+        zmk
 
         # CORE
         core
