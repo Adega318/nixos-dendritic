@@ -47,6 +47,9 @@ in
       imports = [ inputs.stylix.homeModules.stylix ];
       stylix = (stylix pkgs) // {
         targets = {
+          # Home Manager removed programs.wayprompt, but Stylix still themes it.
+          wayprompt.enable = false;
+
           firefox = {
             profileNames = [ "default" ];
             colorTheme.enable = true;
