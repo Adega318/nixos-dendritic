@@ -14,6 +14,7 @@
       ];
 
       imports = with config.flake.modules.nixos; [
+        appimage
         bluetooth
         docker
         plymouth
