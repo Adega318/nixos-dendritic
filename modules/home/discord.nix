@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.discord = {
+  flake.modules.homeManager.discord = { pkgs, ... }: {
     programs.vesktop = {
       enable = true;
 
@@ -19,5 +19,9 @@
         };
       };
     };
+
+    home.packages = [
+      pkgs.discord
+    ];
   };
 }
