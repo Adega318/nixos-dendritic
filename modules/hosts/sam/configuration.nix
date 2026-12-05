@@ -19,6 +19,7 @@
         docker
         plymouth
         podman
+        vm
         wacom
         zmk
 
