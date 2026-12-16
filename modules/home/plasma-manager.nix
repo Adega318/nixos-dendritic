@@ -35,9 +35,27 @@
         description = "Whether plasma-manager should override existing Plasma config on every boot.";
         example = false;
       };
+
+      defaultTerminal = lib.mkOption {
+        type = lib.types.enum [
+          "none"
+          "alacritty"
+          "ghostty"
+        ];
+        default = "none";
+        description = ''
+          Default terminal emulator. Used for the TERMINAL session variable,
+          Plasma's default terminal (kdeglobals) and the panel launcher.
+          Set to "none" to leave all of these unset.
+        '';
+        example = "ghostty";
+      };
     };
 
     config = {
+      home.sessionVariables = lib.optionalAttrs (config.plasma-manager.defaultTerminal != "none") {
+        TERMINAL = config.plasma-manager.defaultTerminal;
+      };
       programs.plasma = {
         enable = true;
         overrideConfig = config.plasma-manager.override;
@@ -65,7 +83,16 @@
                   launchers = [
                     "applications:org.kde.dolphin.desktop"
                     "applications:librewolf.desktop"
-                    "applications:Alacritty.desktop"
+                  ]
+                  ++ lib.optionals (config.plasma-manager.defaultTerminal != "none") [
+                    (
+                      if config.plasma-manager.defaultTerminal == "ghostty" then
+                        "applications:com.mitchellh.ghostty.desktop"
+                      else
+                        "applications:Alacritty.desktop"
+                    )
+                  ]
+                  ++ [
                     "applications:dev.zed.Zed.desktop"
                     "applications:md.obsidian.Obsidian.desktop"
                   ];
@@ -127,12 +154,21 @@
         #
         configFile = {
           "baloofilerc"."Basic Settings"."Indexing-Enabled" = false;
-          "kwinrc"."org.kde.kdecoration2"."ButtonsOnLeft" = "SF";
+          "kwinrc" = {
+            "org.kde.kdecoration2"."ButtonsOnLeft" = "SF";
+          };
           kdeglobals.General = {
-            TerminalApplication = "alacritty";
-            TerminalService = "Alacritty.desktop";
             BrowserApplication = "librewolf.desktop";
             TextEditor = "dev.zed.Zed.desktop";
+          }
+          // lib.optionalAttrs (config.plasma-manager.defaultTerminal != "none") {
+            TerminalApplication =
+              if config.plasma-manager.defaultTerminal == "ghostty" then "ghostty" else "alacritty";
+            TerminalService =
+              if config.plasma-manager.defaultTerminal == "ghostty" then
+                "com.mitchellh.ghostty.desktop"
+              else
+                "Alacritty.desktop";
           };
         };
       };

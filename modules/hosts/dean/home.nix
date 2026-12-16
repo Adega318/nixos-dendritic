@@ -28,6 +28,7 @@
           # DEV
           dev
           opencode
+          ghostty
           herdr
           rustpkgs
 
@@ -43,7 +44,8 @@
         ];
 
         plasma-manager = {
-          override = false;
+          override = true;
+          defaultTerminal = "ghostty";
           layouts = [ { layout = "es"; } ];
         };
 
