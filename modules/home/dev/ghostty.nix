@@ -7,5 +7,8 @@
       enableFishIntegration = true;
       enableZshIntegration = true;
     };
+
+    # HACK: Ghostty (GTK) doesn't pick up dead keys (´ ¨ ^ etc.) default input method
+    systemd.user.sessionVariables.GTK_IM_MODULE = "simple";
   };
 }
