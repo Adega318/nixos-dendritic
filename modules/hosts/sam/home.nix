@@ -48,7 +48,10 @@
           portfolio
         ];
 
-        plasma-manager.override = false;
+        plasma-manager = {
+          override = true;
+          defaultTerminal = "ghostty";
+        };
 
         home.packages = with pkgs; [
           winboat # windows as a container

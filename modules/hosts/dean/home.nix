@@ -28,7 +28,6 @@
           # DEV
           dev
           opencode
-          ghostty
           herdr
           rustpkgs
 
