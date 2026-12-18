@@ -5,6 +5,7 @@
     antigravity
     common-packages
     direnv
+    eza
     ghostty
     git
     zed
