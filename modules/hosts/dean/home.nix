@@ -43,7 +43,7 @@
         ];
 
         plasma-manager = {
-          override = true;
+          override = false;
           defaultTerminal = "ghostty";
           layouts = [ { layout = "es"; } ];
         };

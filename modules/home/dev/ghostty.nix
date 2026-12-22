@@ -6,6 +6,10 @@
       enableBashIntegration = true;
       enableFishIntegration = true;
       enableZshIntegration = true;
+
+      settings = {
+        shell-integration-features = "ssh-terminfo,ssh-env";
+      };
     };
 
     # HACK: Ghostty (GTK) doesn't pick up dead keys (´ ¨ ^ etc.) default input method
