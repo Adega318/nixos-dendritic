@@ -81,6 +81,12 @@
       url = "github:Adega318/gauger-rs";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Keebart-studio
+    keebart = {
+      url = "github:Keebart/keebart-studio-releases";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

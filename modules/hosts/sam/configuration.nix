@@ -19,7 +19,6 @@
         docker
         plymouth
         podman
-        vm
         wacom
         zmk
 
@@ -31,6 +30,7 @@
         kde
         desktop
         bitwarden
+        keebart
         proton
 
         # SERVICES
